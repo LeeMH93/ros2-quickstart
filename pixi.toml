@@ -1,0 +1,41 @@
+[workspace]
+name = "ros2-mujoco-humanoid-lite"
+version = "0.1.0"
+description = "Local ROS2 Jazzy + MuJoCo humanoid-lite learning environment."
+channels = ["conda-forge", "robostack-jazzy"]
+platforms = ["osx-arm64"]
+
+[dependencies]
+python = ">=3.11,<3.13"
+colcon-common-extensions = "*"
+compilers = "*"
+cmake = "*"
+ninja = "*"
+pkg-config = "*"
+ros-jazzy-ament-cmake = "*"
+ros-jazzy-ament-index-python = "*"
+ros-jazzy-launch = "*"
+ros-jazzy-launch-ros = "*"
+ros-jazzy-rclpy = "*"
+ros-jazzy-rmw-cyclonedds-cpp = "*"
+ros-jazzy-ros2cli = "*"
+ros-jazzy-ros2launch = "*"
+ros-jazzy-ros2node = "*"
+ros-jazzy-ros2pkg = "*"
+ros-jazzy-ros2run = "*"
+ros-jazzy-ros2service = "*"
+ros-jazzy-ros2topic = "*"
+ros-jazzy-sensor-msgs = "*"
+ros-jazzy-std-msgs = "*"
+ros-jazzy-std-srvs = "*"
+
+[pypi-dependencies]
+mujoco = ">=3.2.0"
+
+[tasks]
+test-core = "PYTHONPATH=src/humanoid_lite_bridge python -m unittest discover -s src/humanoid_lite_bridge/test -v"
+build = "colcon build --symlink-install"
+bridge = "zsh -lc 'source install/setup.zsh && RMW_IMPLEMENTATION=rmw_cyclonedds_cpp ros2 run humanoid_lite_bridge humanoid_lite_bridge'"
+launch = "zsh -lc 'source install/setup.zsh && RMW_IMPLEMENTATION=rmw_cyclonedds_cpp ros2 launch humanoid_lite_bridge humanoid_lite.launch.py'"
+launch-viewer = "zsh -lc 'source install/setup.zsh && RMW_IMPLEMENTATION=rmw_cyclonedds_cpp mjpython -m humanoid_lite_bridge.ros_node --ros-args -p enable_viewer:=true'"
+list = "RMW_IMPLEMENTATION=rmw_cyclonedds_cpp ros2 topic list && RMW_IMPLEMENTATION=rmw_cyclonedds_cpp ros2 service list"

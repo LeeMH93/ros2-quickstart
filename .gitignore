@@ -1,0 +1,19 @@
+# Local Pixi environment
+.pixi/
+
+# ROS2/colcon generated output
+build/
+install/
+log/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# macOS
+.DS_Store
+
+# Editor/local scratch
+.vscode/
+.idea/
